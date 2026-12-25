@@ -9,6 +9,7 @@
     "start:api": "node server/index.js",
     "build": "vite build",
     "lint": "oxlint",
+    "test": "node --test",
     "preview": "vite preview"
   },
   "dependencies": {

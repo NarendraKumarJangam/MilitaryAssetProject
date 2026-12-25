@@ -45,9 +45,20 @@ The frontend signs in through the API and uses its HTTP-only session cookie to l
 
 The API uses SQLite persistence, role checks, base-scope checks for Base Commanders, transaction validation, and audit events. Logistics Officers can only access purchases and transfers. The credentials above are for local demonstration only; replace the seeded accounts before deploying.
 
+## Role-based access
+
+| Role | Access |
+| --- | --- |
+| Admin | All dashboard pages, records, and bases |
+| Base Commander | Dashboard, inventory, activity, and audit log for the assigned base; can record operations only for that base |
+| Logistics Officer | Purchases and transfers across bases; cannot access dashboard, inventory, assignments, expenditures, or audit log |
+
+These restrictions are enforced by the API as well as the frontend. To try each role locally, sign out and use the corresponding demo account above.
+
 ## Checks
 
 ```sh
+npm test
 npm run lint
 npm run build
 ```
