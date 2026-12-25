@@ -254,7 +254,7 @@ function App() {
 
   const isOverview = page === 'Overview'
   const isInventory = page === 'Inventory'
-  const displayTitle = isOverview ? `Good morning, ${user.username}` : page
+  const displayTitle = isOverview ? `Good morning, ${user?.username || ''}` : page
   const displaySubtitle = isOverview
     ? isBaseCommander
       ? `Here’s what’s happening at ${currentBase} today.`
